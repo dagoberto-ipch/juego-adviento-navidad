@@ -88,6 +88,7 @@ h1,h2,h3,h4,.tab,.btn,.eyebrow,.kicker,.col-title,.ref-badge,.opt-letter{font-fa
       <button class="tab" data-mode="quiz">Preguntas</button>
       <button class="tab" data-mode="match">Relacionar</button>
       <button class="tab" data-mode="order">Orden cronológico</button>
+      <button class="tab" data-mode="teach">Enseñanza</button>
     </nav>
   </header>
   <main id="main"></main>
@@ -145,6 +146,19 @@ const ORDER_EVENTS = [
   {id:'h', text:'Herodes ordena la matanza de los niños en Belén y sus alrededores.'},
   {id:'i', text:'Tras la muerte de Herodes, la familia regresa y se establece en Nazaret.'}
 ];
+
+const TEACHINGS = [
+  {ref:'Lucas 1.5-25', title:'Anuncio del nacimiento de Juan el Bautista', exegesis:'En tiempos de Herodes, Dios actúa en medio de una pareja justa pero marcada por la esterilidad y la vejez. Zacarías sirve en el templo y recibe la visita de Gabriel: nacerá Juan, lleno del Espíritu, que preparará al pueblo volviendo corazones a Dios. La duda de Zacarías trae silencio temporal, pero la palabra de Dios se cumple y Elisabet concibe.', christ:'Este pasaje muestra que la salvación inicia por iniciativa de Dios, no humana. Juan es el precursor que prepara el camino; Cristo es el centro de esa preparación. La fidelidad de Dios a su promesa en la esterilidad apunta a su gracia mayor en Jesús, quien trae el gozo verdadero y reúne a su pueblo.'},
+  {ref:'Lucas 1.26-38', title:'Anuncio del nacimiento de Jesús', exegesis:'Gabriel anuncia a María, virgen en Nazaret, que concebirá por obra del Espíritu Santo. El niño se llamará Jesús, será Hijo del Altísimo y reinará en el trono de David para siempre. María responde con fe y disposición: "hágase conmigo conforme a tu palabra".', christ:'Jesús es el cumplimiento de la promesa davídica: el Rey eterno. Su concepción por el Espíritu revela que la encarnación es obra de Dios para salvar. Cristo es el Hijo de Dios que viene cerca; la respuesta de fe de María nos llama a confiar y rendirnos a su Palabra.'},
+  {ref:'Lucas 1.39-56', title:'María visita a Elisabet', exegesis:'María visita a Elisabet y la criatura salta de gozo; Elisabet, llena del Espíritu, reconoce a la madre de su Señor. María canta el Magníficat, alabando a Dios que exalta a los humildes, sacia a los hambrientos y recuerda su misericordia a Abraham.', christ:'El gozo ante la presencia de Jesús aún en el vientre muestra que Él es el Señor prometido. El cántico revela el corazón del reino de Cristo: misericordia, justicia y reversión de la soberbia humana. Jesús es la misericordia fiel de Dios para con su pueblo.'},
+  {ref:'Lucas 1.57-66', title:'Nacimiento de Juan el Bautista', exegesis:'Nace el hijo de Elisabet y, al nombrarlo Juan como Dios ordenó, Zacarías recupera el habla y alaba a Dios. Los vecinos reconocen la mano del Señor sobre el niño. El cumplimiento concreto confirma la palabra anunciada.', christ:'El nacimiento de Juan señala que Dios cumple lo que promete y prepara la llegada de algo mayor. Juan no es el fin, sino el testigo que apunta a Cristo. La mano del Señor sobre Juan anticipa la obra superior de Dios en Jesús, la Palabra hecha carne.'},
+  {ref:'Lucas 1.67-80', title:'Profecía de Zacarías (Benedictus)', exegesis:'Zacarías, lleno del Espíritu, bendice a Dios por la redención y el "cuerno de salvación" en la casa de David. Anuncia que Juan irá delante del Señor preparando sus caminos, para dar conocimiento de salvación y perdón de pecados, y guiar a la paz.', christ:'El canto centra la redención en Cristo, la fuerza salvadora de la casa de David. Juan prepara, pero Jesús es la "Aurora" que visita desde lo alto para iluminar a los que están en tinieblas y guiarnos a la paz. La salvación es perdón de pecados en Él.'},
+  {ref:'Mateo 1.18-25', title:'Nacimiento de Jesucristo', exegesis:'María concibe por el Espíritu Santo. José, justo y compasivo, recibe en sueños la instrucción de Dios: el niño es obra del Espíritu y se llamará Jesús, porque salvará a su pueblo de sus pecados. Esto cumple la profecía de Emmanuel, "Dios con nosotros".', christ:'El nombre Jesús declara su misión: salvar de los pecados. Emmanuel declara su identidad: Dios con nosotros. La Navidad no es solo un nacimiento, es la llegada del Dios que se hace cercano para rescatar a su pueblo. En Cristo, Dios cumple su promesa y habita con los suyos.'},
+  {ref:'Mateo 2.1-12', title:'Visita de los sabios del oriente', exegesis:'Magos de oriente buscan al Rey nacido y lo adoran con oro, incienso y mirra. Herodes se turba y finge querer adorar, pero Dios guía a los magos por otro camino. Las Escrituras señalaban a Belén como lugar del Mesías.', christ:'Jesús es el Rey digno de adoración para todas las naciones, no solo Israel. Los dones honran su realeza y su identidad. A diferencia de Herodes, la fe verdadera se inclina ante Cristo. El relato muestra que Jesús es el centro de la historia y la esperanza del mundo.'},
+  {ref:'Mateo 2.13-15', title:'Huida a Egipto', exegesis:'Dios advierte a José en sueños y la familia huye a Egipto para librar al Niño de Herodes. Mateo ve aquí el cumplimiento: "De Egipto llamé a Mi Hijo", mostrando la protección soberana de Dios sobre su plan.', christ:'Cristo vive la historia de su pueblo y la recapitula fielmente. Así como Israel salió de Egipto, Jesús es el Hijo verdadero que cumple el designio de Dios. Su preservación asegura que la salvación llegará a la cruz y la resurrección; nadie frustra el plan redentor del Padre.'},
+  {ref:'Mateo 2.16-18', title:'La matanza de los niños', exegesis:'Herodes, enfurecido, ordena una masacre en Belén. El texto la conecta con el lamento de Jeremías (Raquel). Se muestra la crudeza del mal y la oposición al reino de Dios, sin ocultar el dolor real.', christ:'Este pasaje revela que Cristo entra a un mundo roto por el pecado y la violencia. Él no vino a un escenario ideal, sino a traer redención en medio del sufrimiento. Jesús es el Rey perseguido que luego cargará nuestro dolor y vencerá el mal con su entrega y su reino.'},
+  {ref:'Mateo 2.19-23', title:'Regreso a Nazaret', exegesis:'Tras la muerte de Herodes, José regresa por dirección de Dios y se establece en Nazaret. El relato subraya la guía divina continua y el cumplimiento de las Escrituras: sería llamado Nazareno.', christ:'Jesús crece en la humildad de Nazaret, identificándose con lo sencillo y despreciado. El Mesías no busca gloria humana, sino obedecer al Padre. Desde lo ordinario, Dios trae la salvación extraordinaria. Cristo, humilde y obediente, es el Salvador cercano a nuestra vida diaria.'}
+];
 function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 function esc(s){ return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 let mode='home';
@@ -161,6 +175,7 @@ function renderHome(){
       <button class="card action" data-go="quiz"><span class="card-icon">?</span><h3>Preguntas del texto</h3><p>Opción múltiple con retroalimentación y referencia bíblica.</p></button>
       <button class="card action" data-go="match"><span class="card-icon">⇄</span><h3>Relacionar acontecimientos</h3><p>Une cada personaje o lugar con lo que ocurrió.</p></button>
       <button class="card action" data-go="order"><span class="card-icon">↕</span><h3>Orden cronológico</h3><p>Ordena los acontecimientos según la secuencia del relato.</p></button>
+      <button class="card action" data-go="teach"><span class="card-icon">✦</span><h3>Enseñanza bíblica</h3><p>Exégesis sencilla y aplicación cristocéntrica de cada pasaje.</p></button>
     </div>
     <details class="passages"><summary>Ver los textos bíblicos (NBLA)</summary>
       <div class="passage-list">${PASSAGES.map(p=>`<article class="passage"><h4>${esc(p.ref)} <span class="muted">— ${esc(p.title)}</span></h4><p class="passage-text">${esc(p.text)}</p></article>`).join('')}</div>
@@ -251,11 +266,91 @@ function renderOrder(){
   document.getElementById('o-check').onclick=()=>{ oChecked=true; renderOrder(); };
   document.getElementById('o-restart').onclick=restartOrder;
 }
+
+/* TEACH */
+let tIdx = 0; let tShow = null; let tScore = 0; let tAnswered = {};
+const T_QUIZ = TEACHINGS.map((t,i)=>({
+  i, ref:t.ref,
+  q:`¿Cuál es el enfoque cristocéntrico clave de ${t.ref}?`,
+  options:[
+    i===0?'Dios prepara el camino: Juan antecede a Cristo, la promesa fiel de Dios.':'Dios prepara el camino por medio de Juan apuntando a Cristo.',
+    i===1?'Jesús es el Rey e Hijo prometido, encarnado por obra de Dios para salvar.':'Jesús es solo un maestro moral del tiempo de Herodes.',
+    i===2?'El gozo y la misericordia se centran en Jesús, el Señor prometido.':'El pasaje trata principalmente de un viaje sin sentido espiritual.',
+    i===3?'El nacimiento de Juan confirma la fidelidad de Dios y señala a Cristo.':'El pasaje enseña que la salvación depende del esfuerzo humano.'
+  ].slice(0,1).concat(
+    // wrong options built generically
+    []
+  ),
+}));
+
+function tOptions(i){
+  const correct = TEACHINGS[i].christ.split('.')[0] + '.';
+  const pool = [
+    'Muestra que el poder político es la verdadera esperanza del pueblo.',
+    'Enseña que no hay necesidad de salvación ni de promesa divina.',
+    'Indica que la fe consiste solo en cumplir reglas externas.',
+    'Se centra en el éxito personal sin relación con Dios.',
+  ];
+  const opts = [correct, ...pool.filter((_,k)=>k!==i%4).slice(0,3)];
+  // ensure unique and length 4
+  return shuffle(opts.map((t,idx)=>({t,ok:t===correct})));
+}
+let tOptsCache = {};
+function renderTeach(){
+  const t = TEACHINGS[tIdx];
+  if(!tOptsCache[tIdx]) tOptsCache[tIdx]=tOptions(tIdx);
+  const opts = tOptsCache[tIdx];
+  const picked = tAnswered[tIdx];
+  const doneCount = Object.keys(tAnswered).length;
+  main.innerHTML = `
+  <section class="panel">
+    <div class="panel-head"><h2>Enseñanza bíblica</h2><p class="muted">Pasaje ${tIdx+1} de ${TEACHINGS.length} · Aciertos: ${tScore}</p></div>
+    <p class="ref-badge">${esc(t.ref)}</p>
+    <h3 style="margin:6px 0 14px;font-size:22px;color:#2c261f;">${esc(t.title)}</h3>
+    <div class="passage" style="border-bottom:0;padding:0 0 8px 0;">
+      <h4 style="margin:0 0 6px;">Exégesis sencilla</h4>
+      <p class="passage-text">${esc(t.exegesis)}</p>
+    </div>
+    <div class="passage" style="border-bottom:0;padding:0 0 8px 0;">
+      <h4 style="margin:0 0 6px;">Aplicación cristocéntrica</h4>
+      <p class="passage-text">${esc(t.christ)}</p>
+    </div>
+    <div class="feedback ok" style="margin-top:10px;">
+      <p><strong>Pregunta de reflexión:</strong> Según este pasaje, ¿qué revela de Jesucristo y de la salvación?</p>
+    </div>
+    <p class="question" style="font-size:18px;margin-top:16px;">Elige la afirmación que mejor resume el enfoque cristocéntrico:</p>
+    <div class="options">
+      ${opts.map((o,idx)=>{ let cls='option'; if(picked!==undefined){ if(o.ok) cls+=' correct'; else if(picked===idx) cls+=' wrong'; else cls+=' dim'; } return `<button class="${cls}" data-topt="${idx}" ${picked!==undefined?'disabled':''}><span class="opt-letter">${String.fromCharCode(65+idx)}</span><span>${esc(o.t)}</span></button>`; }).join('')}
+    </div>
+    ${picked!==undefined ? `<div class="feedback ${opts[picked].ok?'ok':'no'}"><p><strong>${opts[picked].ok?'Correcto.':'Revisa la idea central.'}</strong> Cristo es el centro del pasaje: ${esc(TEACHINGS[tIdx].christ)}</p></div>` : ''}
+    <div class="actions-row" style="margin-top:16px;">
+      <button class="btn ghost" id="t-prev" ${tIdx===0?'disabled':''}>Anterior</button>
+      <button class="btn" id="t-next">${tIdx+1<TEACHINGS.length?'Siguiente pasaje':'Ver resultado'}</button>
+    </div>
+    <p class="muted small" style="margin-top:10px;">Progreso: ${doneCount} / ${TEACHINGS.length} respondidos.</p>
+  </section>`;
+  main.querySelectorAll('[data-topt]').forEach(btn=>btn.addEventListener('click', ()=>{
+    if(tAnswered[tIdx]!==undefined) return;
+    const idx=Number(btn.dataset.topt);
+    tAnswered[tIdx]=idx;
+    if(opts[idx].ok) tScore++;
+    renderTeach();
+  }));
+  document.getElementById('t-prev').onclick=()=>{ if(tIdx>0){ tIdx--; renderTeach(); } };
+  document.getElementById('t-next').onclick=()=>{
+    if(tIdx+1<TEACHINGS.length){ tIdx++; renderTeach(); }
+    else {
+      main.innerHTML = `<section class="panel"><h2>Resultado — Enseñanza</h2><p class="score-big">${tScore} / ${TEACHINGS.length}</p><p class="lead">Has recorrido todos los pasajes con su exégesis sencilla y aplicación cristocéntrica. Vuelve a repasar los que desees.</p><button class="btn" id="t-restart">Volver a empezar</button></section>`;
+      document.getElementById('t-restart').onclick=()=>{ tIdx=0; tShow=null; tScore=0; tAnswered={}; tOptsCache={}; renderTeach(); };
+    }
+  };
+}
 function render(){
   if(mode==='home') renderHome();
   else if(mode==='quiz') renderQuiz();
   else if(mode==='match') renderMatch();
   else if(mode==='order') renderOrder();
+  else if(mode==='teach') renderTeach();
 }
 render();
 </script>
