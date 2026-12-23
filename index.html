@@ -89,6 +89,7 @@ h1,h2,h3,h4,.tab,.btn,.eyebrow,.kicker,.col-title,.ref-badge,.opt-letter{font-fa
       <button class="tab" data-mode="match">Relacionar</button>
       <button class="tab" data-mode="order">Orden cronológico</button>
       <button class="tab" data-mode="teach">Enseñanza</button>
+      <button class="tab" data-mode="life">Mi vida con Cristo</button>
     </nav>
   </header>
   <main id="main"></main>
@@ -159,6 +160,17 @@ const TEACHINGS = [
   {ref:'Mateo 2.16-18', title:'La matanza de los niños', exegesis:'Herodes, enfurecido, ordena una masacre en Belén. El texto la conecta con el lamento de Jeremías (Raquel). Se muestra la crudeza del mal y la oposición al reino de Dios, sin ocultar el dolor real.', christ:'Este pasaje revela que Cristo entra a un mundo roto por el pecado y la violencia. Él no vino a un escenario ideal, sino a traer redención en medio del sufrimiento. Jesús es el Rey perseguido que luego cargará nuestro dolor y vencerá el mal con su entrega y su reino.'},
   {ref:'Mateo 2.19-23', title:'Regreso a Nazaret', exegesis:'Tras la muerte de Herodes, José regresa por dirección de Dios y se establece en Nazaret. El relato subraya la guía divina continua y el cumplimiento de las Escrituras: sería llamado Nazareno.', christ:'Jesús crece en la humildad de Nazaret, identificándose con lo sencillo y despreciado. El Mesías no busca gloria humana, sino obedecer al Padre. Desde lo ordinario, Dios trae la salvación extraordinaria. Cristo, humilde y obediente, es el Salvador cercano a nuestra vida diaria.'}
 ];
+
+const LIFE_QUESTIONS = [
+  {q:'¿Reconozco a Jesús como mi Salvador y Señor, no solo de palabra sino en mis decisiones diarias?', ref:'Mateo 1.21', reflect:'Jesús vino a salvarnos de nuestros pecados. Reconocerlo como Señor es confiarle nuestra vida entera. Hoy puedes rendirle tus decisiones y descansar en su gracia.'},
+  {q:'¿Dedico tiempo a hablar con Cristo en oración, de manera sincera y constante?', ref:'Lucas 1.13', reflect:'Dios escucha la oración. Así como atendió a Zacarías, también te escucha. La oración no es un ritual, sino una relación viva con Jesús, quien te invita a acercarte con confianza.'},
+  {q:'Cuando siento temor o incertidumbre, ¿confío en la promesa y el cuidado de Dios?', ref:'Lucas 1.30; Mateo 1.20', reflect:'El mensaje repetido en la Navidad es "no temas". Cristo está contigo (Emmanuel). Entregar el miedo a Jesús es un acto de fe: Él gobierna con poder y misericordia.'},
+  {q:'¿Escucho la Palabra de Dios con disposición a obedecerla, como María dijo "hágase conmigo"?', ref:'Lucas 1.38', reflect:'La fe se expresa en obediencia confiada. Jesús es la Palabra viva; seguirlo implica aceptar su voluntad aun sin entender todo. Pídele un corazón dispuesto.'},
+  {q:'¿Mi corazón se alegra en Dios por lo que Él ha hecho, o me domina la queja y la ansiedad?', ref:'Lucas 1.46-47', reflect:'María se regocijó en Dios su Salvador. Mirar a Cristo nos devuelve la esperanza. La alegría cristiana no niega el dolor, pero se sostiene en la fidelidad de Jesús.'},
+  {q:'¿Guardo rencor o busco perdonar, recordando que Cristo me perdonó primero?', ref:'Lucas 1.77', reflect:'Zacarías anunció salvación por el perdón de pecados. Cristo nos perdona para hacernos personas nuevas. Perdonar es difícil, pero con Jesús es posible dar pasos de libertad y reconciliación.'},
+  {q:'¿Mi vida da testimonio de Jesús en mi familia, trabajo y comunidad?', ref:'Lucas 1.79; Mateo 2.11', reflect:'Los magos adoraron y ofrecieron lo mejor. Nuestra vida también puede apuntar a Cristo con actos concretos: amor, servicio, verdad y humildad que reflejen su luz.'},
+  {q:'¿Hay alguna área de mi vida que necesito entregar hoy a Cristo para caminar en su paz?', ref:'Lucas 1.79', reflect:'Jesús vino para guiar nuestros pies en camino de paz. No hay áreas demasiado pequeñas o grandes para Él. Entrégale lo que cargas y confía en su dirección y perdón.'}
+];
 function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 function esc(s){ return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 let mode='home';
@@ -176,6 +188,7 @@ function renderHome(){
       <button class="card action" data-go="match"><span class="card-icon">⇄</span><h3>Relacionar acontecimientos</h3><p>Une cada personaje o lugar con lo que ocurrió.</p></button>
       <button class="card action" data-go="order"><span class="card-icon">↕</span><h3>Orden cronológico</h3><p>Ordena los acontecimientos según la secuencia del relato.</p></button>
       <button class="card action" data-go="teach"><span class="card-icon">✦</span><h3>Enseñanza bíblica</h3><p>Exégesis sencilla y aplicación cristocéntrica de cada pasaje.</p></button>
+      <button class="card action" data-go="life"><span class="card-icon">♥</span><h3>Mi vida con Cristo</h3><p>Preguntas directas para reflexionar sobre tu relación personal con Jesús.</p></button>
     </div>
     <details class="passages"><summary>Ver los textos bíblicos (NBLA)</summary>
       <div class="passage-list">${PASSAGES.map(p=>`<article class="passage"><h4>${esc(p.ref)} <span class="muted">— ${esc(p.title)}</span></h4><p class="passage-text">${esc(p.text)}</p></article>`).join('')}</div>
@@ -345,12 +358,63 @@ function renderTeach(){
     }
   };
 }
+
+/* LIFE */
+let lIdx = 0; let lAnswers = {};
+const L_OPTS = [
+  {v:2, label:'Sí, claramente'},
+  {v:1, label:'En parte / necesito crecer'},
+  {v:0, label:'Aún me cuesta'}
+];
+function renderLife(){
+  const q = LIFE_QUESTIONS[lIdx];
+  const picked = lAnswers[lIdx];
+  const answered = Object.keys(lAnswers).length;
+  main.innerHTML = `
+  <section class="panel">
+    <div class="panel-head"><h2>Mi vida con Cristo</h2><p class="muted">Pregunta ${lIdx+1} de ${LIFE_QUESTIONS.length}</p></div>
+    <p class="ref-badge">${esc(q.ref)}</p>
+    <p class="question">${esc(q.q)}</p>
+    <div class="options">
+      ${L_OPTS.map((o,idx)=>{ let cls='option'; if(picked!==undefined){ if(picked===idx) cls+=' selected'; else cls+=' dim'; } return `<button class="${cls}" data-lopt="${idx}"><span class="opt-letter">${String.fromCharCode(65+idx)}</span><span>${esc(o.label)}</span></button>`; }).join('')}
+    </div>
+    ${picked!==undefined ? `<div class="feedback ok"><p><strong>Reflexión:</strong> ${esc(q.reflect)}</p></div>` : `<p class="muted small" style="margin-top:14px;">Elige una opción para ver una reflexión y seguir.</p>`}
+    <div class="actions-row" style="margin-top:16px;">
+      <button class="btn ghost" id="l-prev" ${lIdx===0?'disabled':''}>Anterior</button>
+      <button class="btn" id="l-next" ${picked===undefined?'disabled':''}>${lIdx+1<LIFE_QUESTIONS.length?'Siguiente':'Ver mi reflexión final'}</button>
+    </div>
+    <p class="muted small" style="margin-top:10px;">Respondidas: ${answered} / ${LIFE_QUESTIONS.length}</p>
+  </section>`;
+  main.querySelectorAll('[data-lopt]').forEach(btn=>btn.addEventListener('click', ()=>{ lAnswers[lIdx]=Number(btn.dataset.lopt); renderLife(); }));
+  document.getElementById('l-prev').onclick=()=>{ if(lIdx>0){ lIdx--; renderLife(); } };
+  const next=document.getElementById('l-next');
+  if(next) next.onclick=()=>{
+    if(lIdx+1<LIFE_QUESTIONS.length){ lIdx++; renderLife(); }
+    else {
+      const score = Object.values(lAnswers).reduce((a,b)=>a+L_OPTS[b].v,0);
+      const max = LIFE_QUESTIONS.length*2;
+      let msg = '';
+      if(score >= max*0.75) msg = 'Vas caminando con una fe firme. Sigue mirando a Cristo, profundizando en su Palabra y compartiendo su amor con otros.';
+      else if(score >= max*0.4) msg = 'Hay áreas donde ya caminas con Jesús y otras donde puedes crecer. Él te invita a acercarte con confianza, no con culpa.';
+      else msg = 'Este es un buen momento para dar un paso hacia Cristo. Él te recibe con gracia, perdona y guía. No estás solo/a.';
+      main.innerHTML = `<section class="panel"><h2>Mi reflexión personal</h2><p class="lead">${esc(msg)}</p>
+      <div class="feedback ok"><p><strong>Oración sugerida:</strong> Señor Jesús, gracias por venir a salvarme y estar conmigo. Te entrego mi vida, mis temores y mis decisiones. Perdóname, guíame con tu Palabra y ayúdame a caminar en tu paz cada día. Amén.</p></div>
+      <div class="actions-row" style="margin-top:16px;">
+        <button class="btn" id="l-restart">Volver a responder</button>
+        <button class="btn ghost" id="l-home">Ir al inicio</button>
+      </div></section>`;
+      document.getElementById('l-restart').onclick=()=>{ lIdx=0; lAnswers={}; renderLife(); };
+      document.getElementById('l-home').onclick=()=>setMode('home');
+    }
+  };
+}
 function render(){
   if(mode==='home') renderHome();
   else if(mode==='quiz') renderQuiz();
   else if(mode==='match') renderMatch();
   else if(mode==='order') renderOrder();
   else if(mode==='teach') renderTeach();
+  else if(mode==='life') renderLife();
 }
 render();
 </script>
