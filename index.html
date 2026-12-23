@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Juego Interactivo - Adviento y Navidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#fbf6ee; --paper-2:#f2eadc; --ink:#2a241e; --muted:#6a6258; --gold:#c9a24a; --line:#ddd2bf; --radius:14px; --shadow:0 8px 28px rgba(42,36,30,.08); }
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:'Source Serif 4',Georgia,'Times New Roman',serif;background:#efe7d8;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.tab,.btn,.eyebrow,.kicker,.col-title,.ref-badge,.opt-letter{font-family:'Cinzel',Georgia,serif}
+.app{max-width:1100px;margin:0 auto;padding:24px 20px 40px;position:relative}
+.bg-glow{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 700px 400px at 15% -5%,rgba(201,162,74,.22),transparent 70%),radial-gradient(ellipse 500px 300px at 85% 10%,rgba(139,58,58,.10),transparent 70%),linear-gradient(180deg,#f3ead9 0%,#e9dfcc 100%)}
+.header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid #d6c9ae}
+.brand{display:flex;align-items:center;gap:14px}.brand-star{font-size:28px;color:var(--gold);line-height:1;filter:drop-shadow(0 0 6px rgba(201,162,74,.5))}
+.eyebrow{margin:0;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.title{margin:4px 0 0;font-size:32px;font-weight:700;color:#2a2118;letter-spacing:.5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid #cfc2a6;color:#5a5045;padding:10px 16px;border-radius:999px;font-size:12px;letter-spacing:.5px;cursor:pointer;transition:all .18s ease;font-weight:600}
+.tab:hover{background:#f6f0e3;color:var(--ink);border-color:#bba97e}.tab.active{background:#2f3a2f;color:#f6f0e3;border-color:#2f3a2f}
+.panel{background:var(--paper);border:1px solid #e3d8c4;border-radius:20px;padding:32px;box-shadow:var(--shadow)}
+.hero h2{font-size:34px;margin:6px 0 10px;color:#2a2118}.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7a5a2a;margin:0;font-weight:700}
+.lead{font-size:18px;color:#4a433a;max-width:760px;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--paper-2);border:1px solid #ddd0b5;border-radius:var(--radius);padding:24px;text-align:left}
+.card.action{cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;font:inherit;color:inherit;width:100%}
+.card.action:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,36,30,.08);border-color:#c9b07a}
+.card-icon{display:inline-block;font-size:22px;color:#7a5a2a;margin-bottom:10px;font-family:'Cinzel',serif}
+.card h3{margin:0 0 8px;font-size:17px;color:#2f2a24}.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.passages{margin-top:28px;border-top:1px solid #e0d4bc;padding-top:16px}.passages summary{cursor:pointer;font-family:'Cinzel',serif;font-size:13px;color:#5a4a32;font-weight:700;letter-spacing:.5px}
+.passage-list{margin-top:16px;display:grid;gap:14px;max-height:420px;overflow:auto;padding-right:6px}
+.passage{padding:16px 0;border-bottom:1px solid #e8dcc8}.passage:last-child{border-bottom:0}
+.passage h4{margin:0 0 8px;font-size:14px;color:#3a3026}.passage-text{margin:0;white-space:pre-wrap;font-size:15px;color:#4a433b}
+.muted{color:var(--muted)}.small{font-size:14px}
+.panel-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}.panel-head h2{margin:0;font-size:26px;color:#2a2118}
+.progress{height:6px;background:#e6dcc8;border-radius:999px;overflow:hidden;margin:14px 0 22px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#9a7a3a,#c9a24a);border-radius:999px;transition:width .25s ease}
+.ref-badge{display:inline-block;background:#efe4c8;color:#6b5426;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:1px;margin:0 0 10px}
+.question{font-size:22px;color:#2c261f;margin:6px 0 20px;line-height:1.45;max-width:860px}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:flex-start;gap:14px;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid #d9ccb2;background:#fffaf1;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;transition:all .15s ease}
+.option:hover:not(:disabled){border-color:#bfa46a;background:#fff6e3}.option:disabled{cursor:default}
+.opt-letter{font-size:12px;font-weight:700;color:#7a6234;min-width:20px;padding-top:2px}
+.option.correct{background:#e7f0ea;border-color:#7fa88c}.option.wrong{background:#f8ecea;border-color:#d1a5a0}.option.dim{opacity:.6}
+.feedback{margin-top:20px;padding:18px 20px;border-radius:12px;border:1px solid}.feedback.ok{background:#edf4ef;border-color:#b7d1bf;color:#2f4a37}.feedback.no{background:#fbf1ef;border-color:#e3c7c2;color:#5a3432}
+.feedback p{margin:0 0 10px}.feedback p:last-child{margin-bottom:0}
+.btn{background:#3a4a3a;color:#f7f2e8;border:0;padding:12px 22px;border-radius:10px;font-size:12px;font-weight:700;letter-spacing:.8px;cursor:pointer;font-family:'Cinzel',serif}
+.btn:hover{background:#2c3a2c}.btn.ghost{background:transparent;color:#4a433a;border:1px solid #cfc2a6}.btn.ghost:hover{background:#f6f0e3}
+.score-big{font-family:'Cinzel',serif;font-size:48px;color:#6b5426;margin:10px 0}
+.match-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;margin-top:18px}
+.col-title{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#6a6258;margin:0 0 10px}
+.match-col{display:flex;flex-direction:column;gap:10px}
+.match-item{text-align:left;padding:14px 16px;border-radius:10px;border:1px solid #d9ccb2;background:#fffaf1;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;transition:all .15s ease;min-height:52px}
+.match-item:hover:not(:disabled):not(.solved){border-color:#bfa46a;background:#fff6e3}
+.match-item.selected{border-color:#9a7a3a;background:#f6ecd4;box-shadow:inset 0 0 0 1px #9a7a3a}
+.match-item.solved{background:#e8f1ea;border-color:#9fbea8;color:#35513d;cursor:default}
+.match-item.wrongflash{background:#f8ecea;border-color:#d1a5a0}
+.order-list{list-style:none;padding:0;margin:20px 0;display:flex;flex-direction:column;gap:10px}
+.order-item{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:12px 14px;background:#fffaf1;border:1px solid #d9ccb2;border-radius:10px}
+.order-item.correct{background:#e8f1ea;border-color:#9fbea8}.order-item.wrong{background:#fbf2f0;border-color:#debab5}
+.order-num{width:34px;height:34px;border-radius:50%;background:#efe4c8;color:#6b5426;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:700;font-size:14px}
+.order-text{margin:0;font-size:15px;color:#3a342d;line-height:1.5}.order-controls{display:flex;flex-direction:column;gap:4px}
+.icon-btn{width:34px;height:30px;border:1px solid #cfc2a6;background:#f9f4ea;color:#5a5045;border-radius:6px;cursor:pointer;font-size:11px;line-height:1}
+.icon-btn:hover:not(:disabled){background:#efe4c8}.icon-btn:disabled{opacity:.35;cursor:default}
+.actions-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.footer{margin-top:22px;padding:10px 4px;color:#6f675d;font-size:13px;text-align:center}.footer p{margin:0}
+@media (max-width:900px){.cards{grid-template-columns:1fr}.match-grid{grid-template-columns:1fr}.hero h2{font-size:28px}}
+@media (max-width:640px){.app{padding:16px 14px 28px}.panel{padding:22px 18px}.title{font-size:26px}.question{font-size:19px}.order-item{grid-template-columns:34px 1fr auto;gap:10px;padding:10px}.panel-head{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bg-glow" aria-hidden="true"></div>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-star" aria-hidden="true">★</span>
+      <div>
+        <p class="eyebrow">Adviento y Navidad · NBLA</p>
+        <h1 class="title">Juego Interactivo</h1>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Modos del juego">
+      <button class="tab active" data-mode="home">Inicio</button>
+      <button class="tab" data-mode="quiz">Preguntas</button>
+      <button class="tab" data-mode="match">Relacionar</button>
+      <button class="tab" data-mode="order">Orden cronológico</button>
+    </nav>
+  </header>
+  <main id="main"></main>
+  <footer class="footer"><p>Textos: Lucas 1 y Mateo 1-2 (NBLA), tal como fueron proporcionados. Sin claves ni servicios externos.</p></footer>
+</div>
+<script>
+const PASSAGES = [
+  {id:'lucas-1-5-25', ref:'Lucas 1:5-25', title:'Anuncio del nacimiento de Juan el Bautista', text:`Hubo en los días de Herodes, rey de Judea, cierto sacerdote llamado Zacarías, del grupo de Abías, que tenía por mujer una de las hijas de Aarón[d] que se llamaba Elisabet. Ambos eran justos delante de Dios, y se conducían intachablemente en todos los mandamientos y preceptos del Señor. No tenían hijos, porque Elisabet era estéril, y ambos eran de edad avanzada[e].\n\nPero aconteció que mientras Zacarías[f] ejercía su ministerio sacerdotal delante de Dios según el orden indicado a su grupo, conforme a la costumbre del sacerdocio, fue escogido por sorteo para entrar al templo del Señor y quemar incienso. Toda la multitud del pueblo estaba afuera orando a la hora de la ofrenda de incienso. Y se le apareció a Zacarías un ángel del Señor, de pie, a la derecha del altar del incienso. Al verlo, Zacarías se turbó, y el temor se apoderó de[g] él.\n\nPero el ángel le dijo: «No temas, Zacarías, porque tu petición ha sido oída, y tu mujer Elisabet te dará a luz un hijo, y lo llamarás[h] Juan. Tendrás gozo y alegría y muchos se regocijarán por su nacimiento, porque él será grande delante del Señor. No beberá vino ni licor, y será lleno del Espíritu Santo aun desde el vientre de su madre, y hará volver a muchos de los israelitas al Señor su Dios. Él irá delante del Señor en el espíritu y poder de Elías para hacer volver los corazones de los padres a los hijos, y a los desobedientes a la actitud de los justos, a fin de preparar para el Señor un pueblo bien dispuesto».\n\nEntonces Zacarías dijo al ángel: «¿Cómo podré saber esto? Porque yo soy anciano y mi mujer es de edad avanzada[i]». El ángel le respondió: «Yo soy Gabriel, que estoy en[j] la presencia de Dios, y he sido enviado para hablarte y anunciarte estas buenas nuevas. Así que te quedarás mudo, y no podrás hablar hasta el día en que todo esto acontezca, por cuanto no creíste mis palabras, las cuales se cumplirán a su debido tiempo».\n\nEl pueblo estaba esperando a Zacarías y se extrañaba de su tardanza en el templo. Pero cuando salió, no podía hablarles, y se dieron cuenta de que había visto una visión en el templo. Él les hablaba por señas y permanecía mudo. Cuando se cumplieron los días de su servicio sacerdotal, regresó a su casa.\n\nDespués de estos días, Elisabet su mujer concibió, y se recluyó[l] por cinco meses, diciendo: «Así ha obrado el Señor conmigo en los días en que se dignó mirarme para quitar mi afrenta entre los hombres».`},
+  {id:'lucas-1-26-38', ref:'Lucas 1:26-38', title:'Anuncio del nacimiento de Jesús', text:`Al sexto mes, el ángel Gabriel fue enviado por Dios a una ciudad de Galilea llamada Nazaret, a una virgen comprometida para casarse con un hombre que se llamaba José, de los descendientes[m] de David; y el nombre de la virgen era María. Y entrando el ángel, le dijo: «¡Salve, muy favorecida[n]! El Señor está contigo; bendita eres tú entre las mujeres[o]».\n\nElla se turbó mucho por estas[p] palabras, y se preguntaba qué clase de saludo sería este. Y el ángel le dijo: «No temas, María, porque has hallado gracia delante de Dios. Concebirás en tu seno y darás a luz un Hijo, y le pondrás por[q] nombre Jesús. Este será grande y será llamado Hijo del Altísimo, y el Señor Dios le dará el trono de Su padre David; y reinará sobre la casa de Jacob para siempre, y Su reino no tendrá fin».\n\nEntonces María dijo al ángel: «¿Cómo será esto, puesto que soy virgen[r]?». El ángel le respondió: «El Espíritu Santo vendrá sobre ti, y el poder del Altísimo te cubrirá con su sombra; por eso el santo Niño que nacerá[s] será llamado Hijo de Dios. Tu parienta Elisabet en su vejez también ha concebido un hijo; y este es el sexto mes para ella, la que llamaban estéril. Porque ninguna cosa será imposible para[t] Dios». Entonces María dijo: «Aquí tienes a la sierva del Señor; hágase conmigo conforme a tu palabra». Y el ángel se fue de su presencia.`},
+  {id:'lucas-1-39-56', ref:'Lucas 1:39-56', title:'María visita a Elisabet', text:`En esos[u] días María se levantó y fue apresuradamente a la región montañosa, a una ciudad de Judá; y entró en casa de Zacarías y saludó a Elisabet. Cuando Elisabet oyó el saludo de María, la criatura saltó en su vientre; y Elisabet fue llena del Espíritu Santo, y exclamó a gran voz: «¡Bendita tú entre las mujeres, y bendito el fruto de tu vientre! ¿Por qué me ha acontecido esto a mí[v], que la madre de mi Señor venga a mí? Porque apenas la voz de tu saludo llegó a mis oídos, la criatura saltó de gozo en mi vientre. Y bienaventurada la que creyó que tendrá[w] cumplimiento lo que le fue dicho de parte del Señor».\n\nEntonces María dijo:\n\n«Mi alma engrandece al Señor,\nY mi espíritu se regocija en Dios mi Salvador.\n-»Porque ha mirado la humilde condición de esta su sierva;\nPues desde ahora en adelante todas las generaciones me tendrán por bienaventurada.\n-»Porque grandes cosas me ha hecho el Poderoso;\nY santo es Su nombre.\n-»Y de generación en generación[x] es Su misericordia\nPara los que le temen.\n-»Ha hecho proezas[y] con Su brazo;\nHa esparcido a los soberbios en el pensamiento de sus corazones.\n-»Ha quitado a los poderosos de sus tronos;\nY ha exaltado a los humildes;\nA los hambrientos ha colmado de bienes\nY ha despedido a los ricos con las manos vacías.\n-»Ha ayudado a Israel, Su siervo,\nPara recuerdo de Su[z] misericordia\nTal como dijo a nuestros padres,\nA Abraham y a su descendencia[aa] para siempre».\n\nMaría se quedó con Elisabet[ab] como tres meses y después regresó a su casa.`},
+  {id:'lucas-1-57-66', ref:'Lucas 1:57-66', title:'Nacimiento de Juan el Bautista', text:`Cuando a Elisabet se le cumplió el tiempo de su alumbramiento, dio a luz un hijo. Y sus vecinos y parientes oyeron que el Señor había demostrado[ac] Su gran misericordia hacia ella, y se regocijaban con ella. Al octavo día vinieron para circuncidar al niño, y lo iban a llamar Zacarías según el nombre de su padre. «No, sino que se llamará Juan», respondió la madre. Y le dijeron: «No hay nadie en tu familia[ad] que tenga ese nombre». Entonces preguntaban por[ae] señas al padre, cómo lo quería llamar. Él pidió una tablilla y escribió lo siguiente[af]: «Su nombre es Juan». Y todos se maravillaron.\n\nAl instante le fue abierta su boca y suelta su lengua, y comenzó a hablar dando alabanza a Dios. Y vino temor sobre todos los que vivían a su alrededor; y todas estas cosas se comentaban en toda la región montañosa de Judea. Todos los que las oían las guardaban en su corazón, diciendo: «¿Qué, pues, llegará a ser este niño?». Porque la mano del Señor ciertamente estaba con él.`},
+  {id:'lucas-1-67-80', ref:'Lucas 1:67-80', title:'Profecía de Zacarías (Benedictus)', text:`Su padre Zacarías fue lleno del Espíritu Santo, y profetizó diciendo:\n\n«Bendito sea el Señor, Dios de Israel,\nPorque nos ha visitado y ha traído redención para Su pueblo,\nY nos ha levantado un cuerno de salvación\nEn la casa de David Su siervo,\nTal como lo anunció[ag] por boca de Sus santos profetas desde los tiempos antiguos,\nSalvación[ah] de nuestros enemigos\nY de la mano de todos los que nos aborrecen;\nPara mostrar misericordia a nuestros padres,\nY para recordar Su santo pacto,\nEl juramento que hizo[ai] a nuestro padre Abraham:\nConcedernos que, librados de la mano de nuestros enemigos,\nLe sirvamos sin temor,\nEn santidad y justicia delante de Él, todos nuestros días.\n-»Y tú, niño, serás llamado profeta del Altísimo;\nPorque irás delante del Señor para preparar Sus caminos;\nPara dar a Su pueblo el conocimiento de la salvación\nPor[aj] el perdón de sus pecados,\nPor la entrañable misericordia de nuestro Dios,\nCon que la Aurora nos visitará desde lo alto,\nPara dar luz a los que habitan en tinieblas y en sombra de muerte,\nPara guiar nuestros pies en el camino de paz».\n\nY el niño crecía y se fortalecía en espíritu; y vivió en lugares desiertos hasta el día en que apareció en público a Israel.`},
+  {id:'mateo-1-18-25', ref:'Mateo 1:18-25', title:'Nacimiento de Jesucristo', text:`El nacimiento de Jesucristo fue como sigue: estando Su madre María comprometida para casarse con José, antes de que se llevara a cabo el matrimonio[m], se halló que había concebido por obra del Espíritu Santo. Entonces José su marido, siendo un hombre justo y no queriendo denunciarla públicamente, quiso abandonarla[n] en secreto. Pero mientras pensaba en esto, se le apareció en sueños un ángel del Señor, diciéndole: «José, hijo de David, no temas recibir a María tu mujer, porque el Niño[o] que se ha engendrado en ella es del Espíritu Santo. Y dará a luz un Hijo, y le pondrás por nombre Jesús, porque Él salvará a Su pueblo de sus pecados».\n\nTodo esto sucedió[p] para que se cumpliera lo que el Señor había hablado por medio del profeta[q], diciendo: «Miren, la virgen concebirá y dará a luz un Hijo, y le pondrán por nombre Emmanuel», que traducido significa: «Dios con nosotros». Cuando José despertó[r] del sueño, hizo como el ángel del Señor le había mandado, y tomó consigo a María como su mujer; y la conservó virgen[s] hasta que dio a luz un Hijo[t]; y le puso por nombre Jesús.`},
+  {id:'mateo-2-1-12', ref:'Mateo 2:1-12', title:'Visita de los sabios del oriente', text:`Después de nacer Jesús en Belén de Judea, en tiempos[a] del rey Herodes, unos sabios[b][c] del oriente llegaron a Jerusalén, preguntando: «¿Dónde está el Rey de los judíos que ha nacido? Porque vimos Su estrella en el oriente y lo hemos venido a adorar». Cuando lo oyó el rey Herodes, se turbó, y toda Jerusalén con él. Entonces, el rey reunió a todos los principales sacerdotes y escribas del pueblo, y averiguó de ellos dónde había de nacer el Cristo. Y ellos le dijeron: «En Belén de Judea, porque así está escrito por el[d] profeta:\n\n"Y tú, Belén, tierra de Judá,\nDe ningún modo eres la más pequeña entre los príncipes de Judá;\nPorque de ti saldrá un Gobernante\nQue pastoreará a Mi pueblo Israel"».\n\nEntonces Herodes llamó a los sabios en secreto y de ellos determinó el tiempo exacto en que había aparecido la estrella. Y enviándolos a Belén, dijo: «Vayan y busquen con diligencia al Niño; y cuando lo encuentren, avísenme para que yo también vaya y lo adore».\n\nDespués de oír al rey, los sabios se fueron; y la estrella que habían visto en el oriente iba delante de ellos, hasta que llegó y se detuvo sobre el lugar donde estaba el Niño. Cuando vieron la estrella, se regocijaron mucho con gran alegría. Entrando en la casa, vieron al Niño con Su madre María, y postrándose lo adoraron; y abriendo sus tesoros le presentaron obsequios de oro, incienso y mirra. Y habiendo sido advertidos por Dios en sueños que no volvieran a Herodes, se fueron para su tierra por otro camino.`},
+  {id:'mateo-2-13-15', ref:'Mateo 2:13-15', title:'Huida a Egipto', text:`Después de haberse marchado ellos, un[e] ángel del Señor se apareció* a José en sueños, diciendo: «Levántate, toma al Niño y a Su madre y huye a Egipto, y quédate allí hasta que yo te diga; porque Herodes quiere buscar y matar al Niño[f]».\n\nY levantándose José, tomó de noche al Niño y a Su madre, y se trasladó a Egipto; estuvo allá hasta la muerte de Herodes, para que se cumpliera lo que el Señor habló por medio del profeta, diciendo: «De Egipto llamé a Mi Hijo».`},
+  {id:'mateo-2-16-18', ref:'Mateo 2:16-18', title:'La matanza de los niños', text:`Herodes, al verse burlado por los sabios, se enfureció en gran manera, y mandó matar a todos los niños que había en Belén y en todos sus alrededores, de dos años para abajo, según el tiempo que había averiguado de los sabios. Entonces se cumplió lo que fue dicho por medio del profeta Jeremías, cuando dijo:\n\n«Se oyó una voz en Ramá,\nLlanto y gran lamentación;\nRaquel que llora a sus hijos,\nY que no quiso ser consolada\nPorque ya no existen».`},
+  {id:'mateo-2-19-23', ref:'Mateo 2:19-23', title:'Regreso a Nazaret', text:`Pero cuando murió Herodes, un ángel del Señor se apareció* en sueños a José en Egipto, diciéndole: «Levántate, toma al Niño y a Su madre y vete a la tierra de Israel, porque los que atentaban contra[g] la vida del Niño han muerto».\n\nY levantándose, José tomó al Niño y a Su madre, y vino a la tierra de Israel. Pero cuando oyó que Arquelao reinaba sobre Judea en lugar de su padre Herodes, tuvo miedo de ir allá; y advertido por Dios en sueños, se fue para la región de Galilea. Cuando llegó, vivió en una ciudad llamada Nazaret, para que se cumpliera lo que fue dicho por medio de los profetas: «Él será llamado Nazareno».`}
+];
+
+const QUESTIONS = [
+  {ref:'Lucas 1:5-25', q:'¿A qué grupo sacerdotal pertenecía Zacarías?', options:['Grupo de Abías','Grupo de Aarón','Grupo de Leví','Grupo de David'], answer:0, explain:'Zacarías era sacerdote "del grupo de Abías".'},
+  {ref:'Lucas 1:5-25', q:'¿Por qué Zacarías y Elisabet no tenían hijos?', options:['Porque vivían en Nazaret','Porque Elisabet era estéril y ambos eran de edad avanzada','Porque Zacarías servía en el templo','Porque Herodes lo prohibió'], answer:1, explain:'El texto dice que Elisabet era estéril y ambos eran de edad avanzada.'},
+  {ref:'Lucas 1:5-25', q:'¿Qué le ocurrió a Zacarías por no creer las palabras del ángel?', options:['Quedó ciego por un tiempo','Debió salir del templo','Se quedó mudo hasta que se cumpliera lo anunciado','Tuvo que ofrecer otro sacrificio'], answer:2, explain:'Gabriel le dijo: "te quedarás mudo, y no podrás hablar hasta el día en que todo esto acontezca".'},
+  {ref:'Lucas 1:26-38', q:'¿En qué ciudad vivía María cuando el ángel Gabriel fue enviado a ella?', options:['Belén','Jerusalén','Nazaret','Jericó'], answer:2, explain:'El ángel fue enviado "a una ciudad de Galilea llamada Nazaret".'},
+  {ref:'Lucas 1:26-38', q:'Según el ángel, ¿qué nombre recibiría el hijo de María?', options:['Juan','Emanuel','David','Jesús'], answer:3, explain:'"Le pondrás por nombre Jesús".'},
+  {ref:'Lucas 1:26-38', q:'¿Qué dijo María ante el anuncio del ángel?', options:['"¿Cómo podré saber esto?"','"Aquí tienes a la sierva del Señor; hágase conmigo conforme a tu palabra"','"Mi alma engrandece al Señor"','"No hay nadie en mi familia con ese nombre"'], answer:1, explain:'María respondió con disposición: "Aquí tienes a la sierva del Señor; hágase conmigo conforme a tu palabra".'},
+  {ref:'Lucas 1:39-56', q:'¿Qué hizo la criatura en el vientre de Elisabet cuando oyó el saludo de María?', options:['Lloró','Saltó de gozo','Se quedó quieta','Habló'], answer:1, explain:'"Apenas la voz de tu saludo llegó a mis oídos, la criatura saltó de gozo en mi vientre".'},
+  {ref:'Lucas 1:57-66', q:'¿Qué nombre se le puso al hijo de Elisabet y qué ocurrió con Zacarías al confirmarlo?', options:['Zacarías; recuperó la vista','Juan; se le abrió la boca y habló bendiciendo a Dios','Jesús; salió del templo','Juan; volvió a servir en el templo'], answer:1, explain:'Zacarías escribió "Su nombre es Juan" y al instante se le abrió la boca y habló dando alabanza a Dios.'},
+  {ref:'Lucas 1:67-80', q:'Según la profecía de Zacarías, ¿cuál sería la misión del niño (Juan)?', options:['Ser rey sobre la casa de Jacob','Ir delante del Señor para preparar Sus caminos','Gobernar a Israel desde Belén','Llevar regalos de oro, incienso y mirra'], answer:1, explain:'"Irás delante del Señor para preparar Sus caminos; para dar a Su pueblo el conocimiento de la salvación".'},
+  {ref:'Mateo 1:18-25', q:'¿Por qué José decidió no denunciar públicamente a María?', options:['Porque tuvo miedo de Herodes','Porque era un hombre justo y no quería denunciarla','Porque el ángel ya le había hablado','Porque vivía en Nazaret'], answer:1, explain:'"José su marido, siendo un hombre justo y no queriendo denunciarla públicamente, quiso abandonarla en secreto".'},
+  {ref:'Mateo 1:18-25', q:'El nombre "Emmanuel" significa:', options:['El Señor salva','Dios con nosotros','Hijo de David','Luz de las naciones'], answer:1, explain:'El texto aclara: "Emmanuel", que traducido significa: "Dios con nosotros".'},
+  {ref:'Mateo 2:1-12', q:'¿Qué obsequios presentaron los sabios del oriente al Niño?', options:['Plata, mirra y perfumes','Oro, incienso y mirra','Oro, plata y bronce','Incienso, vino y aceite'], answer:1, explain:'"Abriendo sus tesoros le presentaron obsequios de oro, incienso y mirra".'},
+  {ref:'Mateo 2:13-15', q:'¿Por qué José huyó a Egipto con el Niño y Su madre?', options:['Para cumplir un censo','Porque Herodes quería buscar y matar al Niño','Porque no había lugar en Belén','Para visitar a sus parientes'], answer:1, explain:'El ángel advirtió: "huye a Egipto... porque Herodes quiere buscar y matar al Niño".'},
+  {ref:'Mateo 2:16-18', q:'¿Qué hizo Herodes al verse burlado por los sabios?', options:['Fue él mismo a Belén a adorar','Mandó matar a los niños de Belén y alrededores de dos años para abajo','Envió regalos al Niño','Huyó a Egipto'], answer:1, explain:'Herodes "mandó matar a todos los niños que había en Belén y en todos sus alrededores, de dos años para abajo".'},
+  {ref:'Mateo 2:19-23', q:'¿Por qué José se fue a la región de Galilea y vivió en Nazaret?', options:['Porque allí nació María','Porque Herodes le pidió que volviera','Porque Arquelao reinaba en Judea y fue advertido en sueños','Porque los sabios vivían allí'], answer:2, explain:'Al oír que Arquelao reinaba en Judea tuvo miedo y, advertido en sueños, se fue a Galilea y vivió en Nazaret.'}
+];
+const MATCH_PAIRS = [
+  {left:'Zacarías (en el templo)', right:'Recibe el anuncio del nacimiento de Juan de parte del ángel Gabriel'},
+  {left:'María (en Nazaret)', right:'Recibe el anuncio de que concebirá a Jesús por obra del Espíritu Santo'},
+  {left:'Elisabet', right:'Su criatura salta de gozo al oír el saludo de María'},
+  {left:'José', right:'Sueña con un ángel que le pide recibir a María y nombrar al Niño Jesús'},
+  {left:'Los sabios del oriente', right:'Siguen una estrella hasta Belén y ofrecen oro, incienso y mirra'},
+  {left:'Herodes', right:'Ordena la matanza de los niños de Belén de dos años para abajo'},
+  {left:'Egipto', right:'Lugar donde José se refugia con el Niño y Su madre'},
+  {left:'Nazaret', right:'Ciudad donde la familia se establece al regresar de Egipto'}
+];
+const ORDER_EVENTS = [
+  {id:'a', text:'El ángel Gabriel anuncia a Zacarías, en el templo, que Elisabet tendrá un hijo llamado Juan.'},
+  {id:'b', text:'El ángel Gabriel anuncia a María, en Nazaret, que concebirá a Jesús por el Espíritu Santo.'},
+  {id:'c', text:'María visita a Elisabet; la criatura salta de gozo y María proclama el Magníficat.'},
+  {id:'d', text:'Nace Juan; Zacarías recupera el habla y profetiza (Benedictus).'},
+  {id:'e', text:'Un ángel habla a José en sueños; nace Jesús y le ponen por nombre Jesús (Emmanuel).'},
+  {id:'f', text:'Los sabios del oriente llegan a Belén, adoran al Niño y le ofrecen presentes.'},
+  {id:'g', text:'José huye a Egipto con el Niño y María por advertencia en sueños.'},
+  {id:'h', text:'Herodes ordena la matanza de los niños en Belén y sus alrededores.'},
+  {id:'i', text:'Tras la muerte de Herodes, la familia regresa y se establece en Nazaret.'}
+];
+function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+let mode='home';
+const main=document.getElementById('main');
+function setMode(m){ mode=m; document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.mode===m)); render(); }
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click', ()=>setMode(b.dataset.mode)));
+function renderHome(){
+  main.innerHTML = `
+  <section class="panel hero">
+    <p class="kicker">Lucas 1 y Mateo 1-2</p>
+    <h2>Explora los relatos del nacimiento</h2>
+    <p class="lead">Un juego para leer con atención los textos de Adviento y Navidad: responde preguntas, relaciona acontecimientos y ordena la historia tal como ocurrió.</p>
+    <div class="cards">
+      <button class="card action" data-go="quiz"><span class="card-icon">?</span><h3>Preguntas del texto</h3><p>Opción múltiple con retroalimentación y referencia bíblica.</p></button>
+      <button class="card action" data-go="match"><span class="card-icon">⇄</span><h3>Relacionar acontecimientos</h3><p>Une cada personaje o lugar con lo que ocurrió.</p></button>
+      <button class="card action" data-go="order"><span class="card-icon">↕</span><h3>Orden cronológico</h3><p>Ordena los acontecimientos según la secuencia del relato.</p></button>
+    </div>
+    <details class="passages"><summary>Ver los textos bíblicos (NBLA)</summary>
+      <div class="passage-list">${PASSAGES.map(p=>`<article class="passage"><h4>${esc(p.ref)} <span class="muted">— ${esc(p.title)}</span></h4><p class="passage-text">${esc(p.text)}</p></article>`).join('')}</div>
+    </details>
+  </section>`;
+  main.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click', ()=>setMode(b.dataset.go)));
+}
+let qi=0, qPicked=null, qScore=0, qDone=false;
+function restartQuiz(){ qi=0; qPicked=null; qScore=0; qDone=false; render(); }
+function renderQuiz(){
+  if(qDone){
+    const msg = qScore===QUESTIONS.length ? '¡Excelente! Conoces muy bien los relatos.' : qScore>=QUESTIONS.length*0.7 ? '¡Muy bien! Repasa los textos para afinar detalles.' : 'Buen intento. Vuelve a leer los pasajes y prueba de nuevo.';
+    main.innerHTML = `<section class="panel"><h2>Resultado</h2><p class="score-big">${qScore} / ${QUESTIONS.length}</p><p class="lead">${msg}</p><button class="btn" id="q-restart">Reintentar</button></section>`;
+    document.getElementById('q-restart').onclick=restartQuiz; return;
+  }
+  const q=QUESTIONS[qi];
+  const progress=((qi+(qPicked!==null?1:0))/QUESTIONS.length*100);
+  main.innerHTML = `
+  <section class="panel">
+    <div class="panel-head"><h2>Preguntas del texto</h2><p class="muted">Pregunta ${qi+1} de ${QUESTIONS.length} · Puntaje: ${qScore}</p></div>
+    <div class="progress" aria-hidden="true"><span style="width:${progress}%"></span></div>
+    <p class="ref-badge">${esc(q.ref)}</p>
+    <p class="question">${esc(q.q)}</p>
+    <div class="options">${q.options.map((opt,idx)=>{
+      let cls='option'; if(qPicked!==null){ if(idx===q.answer) cls+=' correct'; else if(idx===qPicked) cls+=' wrong'; else cls+=' dim'; }
+      return `<button class="${cls}" data-idx="${idx}" ${qPicked!==null?'disabled':''}><span class="opt-letter">${String.fromCharCode(65+idx)}</span><span>${esc(opt)}</span></button>`;
+    }).join('')}</div>
+    ${qPicked!==null ? `<div class="feedback ${qPicked===q.answer?'ok':'no'}"><p><strong>${qPicked===q.answer?'Correcto.':'No exactamente.'}</strong> ${esc(q.explain)}</p><p class="muted small">Referencia: ${esc(q.ref)}</p><button class="btn" id="q-next">${qi+1<QUESTIONS.length?'Siguiente':'Ver resultado'}</button></div>` : ''}
+  </section>`;
+  main.querySelectorAll('[data-idx]').forEach(btn=>btn.addEventListener('click', ()=>{
+    if(qPicked!==null) return; qPicked=Number(btn.dataset.idx); if(qPicked===q.answer) qScore++; renderQuiz();
+  }));
+  const next=document.getElementById('q-next'); if(next) next.onclick=()=>{ if(qi+1<QUESTIONS.length){ qi++; qPicked=null; renderQuiz(); } else { qDone=true; renderQuiz(); } };
+}
+let mRights=[], mSel=null, mSolved={}, mWrong=null, mAttempts=0;
+function restartMatch(){ mRights=shuffle(MATCH_PAIRS.map((p,i)=>({i,text:p.right}))); mSel=null; mSolved={}; mWrong=null; mAttempts=0; renderMatch(); }
+function renderMatch(){
+  if(!mRights.length) mRights=shuffle(MATCH_PAIRS.map((p,i)=>({i,text:p.right})));
+  const solvedRight=new Set(Object.values(mSolved));
+  const done=Object.keys(mSolved).length===MATCH_PAIRS.length;
+  main.innerHTML = `
+  <section class="panel">
+    <div class="panel-head"><h2>Relaciona los acontecimientos</h2><p class="muted">Selecciona un elemento de la izquierda y luego su pareja a la derecha.</p></div>
+    <p class="muted small">Aciertos: ${Object.keys(mSolved).length} / ${MATCH_PAIRS.length} · Intentos: ${mAttempts}</p>
+    <div class="match-grid">
+      <div class="match-col"><h3 class="col-title">Personaje / lugar</h3>
+        ${MATCH_PAIRS.map((p,i)=>{ let cls='match-item'; if(mSolved[i]!==undefined) cls+=' solved'; else if(mSel===i) cls+=' selected'; else if(mWrong && mWrong.left===i) cls+=' wrongflash'; return `<button class="${cls}" data-left="${i}" ${mSolved[i]!==undefined?'disabled':''}>${esc(p.left)}</button>`; }).join('')}
+      </div>
+      <div class="match-col"><h3 class="col-title">Acontecimiento</h3>
+        ${mRights.map(r=>{ let cls='match-item'; if(solvedRight.has(r.i)) cls+=' solved'; else if(mWrong && mWrong.right===r.i) cls+=' wrongflash'; return `<button class="${cls}" data-right="${r.i}" ${solvedRight.has(r.i)?'disabled':''}>${esc(r.text)}</button>`; }).join('')}
+      </div>
+    </div>
+    ${done ? `<div class="feedback ok"><p><strong>¡Completado!</strong> Relacionaste todos los acontecimientos correctamente.</p><button class="btn" id="m-restart">Jugar de nuevo</button></div>` : ''}
+  </section>`;
+  main.querySelectorAll('[data-left]').forEach(b=>b.addEventListener('click', ()=>{ const i=Number(b.dataset.left); if(mSolved[i]!==undefined) return; mSel=i; mWrong=null; renderMatch(); }));
+  main.querySelectorAll('[data-right]').forEach(b=>b.addEventListener('click', ()=>{ const ri=Number(b.dataset.right); if(mSel===null || solvedRight.has(ri)) return; mAttempts++; if(ri===mSel){ mSolved[mSel]=ri; mSel=null; mWrong=null; renderMatch(); } else { mWrong={left:mSel,right:ri}; renderMatch(); setTimeout(()=>{ mWrong=null; if(mode==='match') renderMatch(); }, 700); } }));
+  const mr=document.getElementById('m-restart'); if(mr) mr.onclick=restartMatch;
+}
+let oItems=[], oChecked=false;
+function restartOrder(){ oItems=shuffle(ORDER_EVENTS); oChecked=false; renderOrder(); }
+function renderOrder(){
+  if(!oItems.length) oItems=shuffle(ORDER_EVENTS);
+  const correct=ORDER_EVENTS.map(e=>e.id);
+  const score=oItems.filter((it,idx)=>it.id===correct[idx]).length;
+  const allOk=score===oItems.length;
+  main.innerHTML = `
+  <section class="panel">
+    <div class="panel-head"><h2>Orden cronológico</h2><p class="muted">Usa las flechas para ordenar los acontecimientos del primero al último.</p></div>
+    <ol class="order-list">
+      ${oItems.map((it,idx)=>{ const ok=oChecked && it.id===correct[idx]; const bad=oChecked && it.id!==correct[idx]; return `
+        <li class="order-item ${ok?'correct':''} ${bad?'wrong':''}">
+          <span class="order-num">${idx+1}</span>
+          <p class="order-text">${esc(it.text)}</p>
+          <div class="order-controls">
+            <button class="icon-btn" data-up="${idx}" ${idx===0?'disabled':''} aria-label="Subir">▲</button>
+            <button class="icon-btn" data-down="${idx}" ${idx===oItems.length-1?'disabled':''} aria-label="Bajar">▼</button>
+          </div>
+        </li>`; }).join('')}
+    </ol>
+    <div class="actions-row">
+      <button class="btn" id="o-check">Comprobar orden</button>
+      <button class="btn ghost" id="o-restart">Mezclar de nuevo</button>
+    </div>
+    ${oChecked ? `<div class="feedback ${allOk?'ok':'no'}"><p><strong>${allOk?'¡Perfecto!':`Tienes ${score} de ${oItems.length} en la posición correcta.`}</strong> ${allOk?'La secuencia coincide con los relatos.':'Los elementos marcados en verde están bien ubicados; ajusta los demás.'}</p></div>` : ''}
+  </section>`;
+  main.querySelectorAll('[data-up]').forEach(b=>b.addEventListener('click', ()=>{ const i=Number(b.dataset.up); if(i===0) return; [oItems[i-1],oItems[i]]=[oItems[i],oItems[i-1]]; oChecked=false; renderOrder(); }));
+  main.querySelectorAll('[data-down]').forEach(b=>b.addEventListener('click', ()=>{ const i=Number(b.dataset.down); if(i>=oItems.length-1) return; [oItems[i+1],oItems[i]]=[oItems[i],oItems[i+1]]; oChecked=false; renderOrder(); }));
+  document.getElementById('o-check').onclick=()=>{ oChecked=true; renderOrder(); };
+  document.getElementById('o-restart').onclick=restartOrder;
+}
+function render(){
+  if(mode==='home') renderHome();
+  else if(mode==='quiz') renderQuiz();
+  else if(mode==='match') renderMatch();
+  else if(mode==='order') renderOrder();
+}
+render();
+</script>
+</body>
+</html>
